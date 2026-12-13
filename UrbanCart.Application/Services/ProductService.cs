@@ -53,7 +53,7 @@ namespace UrbanCart.Application.Services
             if (product is null)
                 return Result<ProductDto>.Fail(Error.NotFound("Product.NotFound", $"Product with id {id} was not found."));
 
-            return _mapper.Map<ProductDto>(product);
+            return Result<ProductDto>.Ok(_mapper.Map<ProductDto>(product));
         }
 
     }

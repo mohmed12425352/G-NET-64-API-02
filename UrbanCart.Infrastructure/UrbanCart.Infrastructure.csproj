@@ -12,7 +12,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\UrbanCart.Application\UrbanCart.Application.csproj" />
+    <InternalsVisibleTo Include="UrbanCart.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UrbanCart.Domain\UrbanCart.Domain.csproj" />
   </ItemGroup>
 
 </Project>

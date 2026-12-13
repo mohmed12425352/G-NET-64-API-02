@@ -3,4 +3,5 @@
   <Project Path="UrbanCart.Application/UrbanCart.Application.csproj" />
   <Project Path="UrbanCart.Domain/UrbanCart.Domain.csproj" />
   <Project Path="UrbanCart.Infrastructure/UrbanCart.Infrastructure.csproj" />
+  <Project Path="UrbanCart.Tests/UrbanCart.Tests.csproj" />
 </Solution>

@@ -6,16 +6,17 @@ namespace UrbanCart.Infrastructure.Repositories
 {
     internal class UnitOfWork(StoreDbContext dbContext) : IUnitOfWork
     {
-        private readonly Dictionary<string, object> repositories = [];
+        private readonly Dictionary<Type, object> _repositories = [];
 
         public IGenericRepository<TEntity, TKey> GetRepository<TEntity, TKey>() where TEntity : BaseEntity<TKey>
         {
-            var typeName = typeof(TEntity).Name;
-            if (repositories.TryGetValue(typeName, out object? value))
+            var entityType = typeof(TEntity);
+            if (_repositories.TryGetValue(entityType, out object? value))
                 return (IGenericRepository<TEntity, TKey>)value;
-            var Repo = new GenericRepository<TEntity, TKey>(dbContext);
-            repositories[typeName] = Repo;
-            return Repo;
+
+            var repo = new GenericRepository<TEntity, TKey>(dbContext);
+            _repositories[entityType] = repo;
+            return repo;
         }
 
         public Task<int> SaveChangesAsync(CancellationToken ct = default)
